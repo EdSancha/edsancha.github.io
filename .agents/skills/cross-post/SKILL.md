@@ -21,13 +21,13 @@ Read the whole post and list typos, grammar slips and garbled sentences with a p
 
 ## 3. Render paste-ready HTML
 
-From the repo root, with Bundler on `PATH` (see `AGENTS.md`):
+From the repo root, with the site's gems installed (`make install`, first time only). The script finds Homebrew's Ruby by itself, as `make` does:
 
 ```sh
 .agents/skills/cross-post/render.py blog/_posts/YYYY-MM-DD-slug.markdown <scratchpad>/cross-post
 ```
 
-It prints the expected heading, list item, link and rule counts per variant, rewrites links to earlier edsancha.com posts to their Substack `canonical_url`, drops the "Subscribe now" line for Substack and keeps it for LinkedIn. A warning means a linked post has no `canonical_url`; decide with Ed whether to keep that link.
+It prints the expected heading, list item, link and rule counts per variant, rewrites links to earlier edsancha.com posts to their Substack `canonical_url`, drops the "Subscribe now" line for Substack and keeps it for LinkedIn. Images and links written with `relative_url` get their full edsancha.com address. Tables become bullet lists, because neither editor takes a table; a note names the column headings that were left out, so check that the sentence before the list still explains the numbers. A warning about a linked post means it has no `canonical_url`; decide with Ed whether to keep that link. A warning about a Liquid tag means it would show up as raw code, so replace it by hand.
 
 ## 4. Drafts in Chrome
 
